@@ -1,0 +1,45 @@
+## 가상환경(Virtual Environment)
+- Lightweight
+- Self-contained
+- 개발머신안에 여러개의 가상환경을 만들고 각 가상환경에서 다른 파이썬 버전이나 패키지를 독립적으로 설치 사용할수 있다.
+
+### 가상환경 만들기
+$ pyvenv ~/venv1
+
+### 가상환경 실행
+. ~/venv1/bin/activate
+
+## Django 설치
+가상환경을 실행한 상태에서 pip 패키지 매니저를 이용해 설치한다.
+(venv1) $ pip install django
+
+## Django 프로젝트
+### 프로젝트 실행
+(venv1) $ mkdir pysrc
+
+(venv1) $ cd pysrc
+
+(venv1) $ django-admin startproject myweb
+
+![](http://pythonstudy.xyz/images/django/django-new-project.png)
+
+## Django 서버 실행
+(venv1) $ ./manage.py runserver
+
+http://127.0.0.1:8000 로 접속하여 확인
+
+다른 포트 사용시
+
+(venv1) $ ./manage.py runserver 8080
+
+## Django App
+- 하나의 Django 프로젝트는 여려개의 App 으로 모듈화되어 구성된다
+- 잘 모듈화 된 App 은 여러 웹 프로젝트에서 쉽게 재사용이 가능하다
+- App 은 Model, View, Template, URL 맵핑 등을 독자적으로 가지고 있다.
+
+### Django App 생성
+(venv1) $ ./manage.py startapp home
+![](http://pythonstudy.xyz/images/django/django-create-app.png)
+
+
+
