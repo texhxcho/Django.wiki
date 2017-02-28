@@ -26,7 +26,7 @@ $ pyvenv-3.5 --without-pip venv
 
 (venv1) $ cd pysrc
 
-(venv1) $ django-admin startproject myweb **.**
+(venv1) $ django-admin startproject myweb .
 
 ![](http://pythonstudy.xyz/images/django/django-new-project.png)
 
