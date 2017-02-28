@@ -6,6 +6,10 @@
 ### 가상환경 만들기
 $ pyvenv ~/venv1
 
+오류 발생시 Version 명시해서 실행함
+
+$ pyvenv-3.5 --without-pip venv
+
 ### 가상환경 실행
 . ~/venv1/bin/activate
 
