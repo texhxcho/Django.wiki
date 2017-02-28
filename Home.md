@@ -20,9 +20,8 @@ $ pyvenv-3.5 --without-pip venv
 ### 설치후 버전 확인
 (venv1) $ python
 
->>> import django
-
->>> django.VERSION
+> import django
+> django.VERSION
 
 ## Django 프로젝트
 ### 프로젝트 실행
