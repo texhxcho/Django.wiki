@@ -15,14 +15,10 @@ $ pyvenv-3.5 --without-pip venv
 
 ## Django 설치
 가상환경을 실행한 상태에서 pip 패키지 매니저를 이용해 설치한다.
+
 (venv1) $ pip install django
 
-### 설치후 버전 확인
-(venv1) $ python
-
-> import django
-
-> django.VERSION
+(venv1) $ pip install django==1.10.5
 
 ## Django 프로젝트
 ### 프로젝트 실행
@@ -30,7 +26,7 @@ $ pyvenv-3.5 --without-pip venv
 
 (venv1) $ cd pysrc
 
-(venv1) $ django-admin startproject myweb
+(venv1) $ django-admin startproject myweb **.**
 
 ![](http://pythonstudy.xyz/images/django/django-new-project.png)
 
