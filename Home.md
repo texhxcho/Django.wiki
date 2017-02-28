@@ -21,6 +21,7 @@ $ pyvenv-3.5 --without-pip venv
 (venv1) $ python
 
 > import django
+
 > django.VERSION
 
 ## Django 프로젝트
