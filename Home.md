@@ -48,7 +48,7 @@ http://127.0.0.1:8000 로 접속하여 확인
 
 (venv1) $ ./manage.py runserver 8080
 
-## Django 서버 실행 오류
+### Django 서버 실행 오류
 다음과 같이 실행 오류가 발생하는 경우 
 
 (venv) (/Users/1500136/anaconda) bash-3.2$ ./manage.py runserver
@@ -66,5 +66,10 @@ ImportError: No module named 'django'
 (venv1) $ ./manage.py startapp home
 ![](http://pythonstudy.xyz/images/django/django-create-app.png)
 
-
+### Django App 사용
+>from django.shortcuts import render
+>from django.http import HttpResponse
+ 
+>def index(request):
+>    return HttpResponse("Hello, World!")
 
