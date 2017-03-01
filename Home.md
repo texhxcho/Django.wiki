@@ -67,12 +67,8 @@ ImportError: No module named 'django'
 ![](http://pythonstudy.xyz/images/django/django-create-app.png)
 
 ### Django App 사용
->from django.shortcuts import render
-
->from django.http import HttpResponse
- 
-
->def index(request):
-
+> from django.shortcuts import render
+> from django.http import HttpResponse
+> def index(request):
 >    return HttpResponse("Hello, World!")
 
