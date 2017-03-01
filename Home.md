@@ -82,5 +82,9 @@ myweb 폴더에 home App 설정 및 urls.py 설정
 
 ![](http://pythonstudy.xyz/images/django/urls-for-app.png)
 
+셋탕한 후 http://127.0.0.1:8000/ 로 접근하여 확인
+
+
+
 
 *참조 : http://pythonstudy.xyz/python/article/302-%EA%B0%80%EC%83%81-%ED%99%98%EA%B2%BD
