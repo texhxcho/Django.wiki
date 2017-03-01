@@ -67,6 +67,8 @@ ImportError: No module named 'django'
 ![](http://pythonstudy.xyz/images/django/django-create-app.png)
 
 ### Django App 사용
+home/views.py 파일에 index 추가
+
 > from django.shortcuts import render
 
 > from django.http import HttpResponse
@@ -75,3 +77,10 @@ ImportError: No module named 'django'
 
 >    return HttpResponse("Hello, World!")
 
+myweb 폴더에 home App 설정 및 urls.py 설정
+![](http://pythonstudy.xyz/images/django/settings-for-app.png)
+
+![](http://pythonstudy.xyz/images/django/urls-for-app.png)
+
+
+*참조 : http://pythonstudy.xyz/python/article/302-%EA%B0%80%EC%83%81-%ED%99%98%EA%B2%BD
