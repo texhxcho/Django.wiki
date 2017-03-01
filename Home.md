@@ -18,7 +18,16 @@ $ pyvenv-3.5 --without-pip venv
 
 (venv1) $ pip install django
 
+특정버전 설치시
+
 (venv1) $ pip install django==1.10.5
+
+## Django 삭제
+설치 여부 확인 한 후
+
+pip freeze |grep Django
+
+pip uninstall Django
 
 ## Django 프로젝트
 ### 프로젝트 실행
