@@ -48,6 +48,15 @@ http://127.0.0.1:8000 로 접속하여 확인
 
 (venv1) $ ./manage.py runserver 8080
 
+## Django 서버 실행 오류
+다음과 같이 실행 오류가 발생하는 경우 
+
+(venv) (/Users/1500136/anaconda) bash-3.2$ ./manage.py runserver
+
+ImportError: No module named 'django'
+
+~/venv1/pyvenv.cfg 파일에 property 항목 중 include-system-site-packages = false 인지 확인하여 true 로 변경할 것
+
 ## Django App
 - 하나의 Django 프로젝트는 여려개의 App 으로 모듈화되어 구성된다
 - 잘 모듈화 된 App 은 여러 웹 프로젝트에서 쉽게 재사용이 가능하다
