@@ -68,7 +68,10 @@ ImportError: No module named 'django'
 
 ### Django App 사용
 > from django.shortcuts import render
+
 > from django.http import HttpResponse
+
 > def index(request):
+
 >    return HttpResponse("Hello, World!")
 
