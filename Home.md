@@ -147,6 +147,39 @@ myweb 폴더에 home App 설정 및 urls.py 설정
 |default|디폴트값을 지정함|
 |db_column|컬럼명은 디폴드로 필드명을 사용하는데, 만약 다를경우 지정함|
 
+## DB 설정과 Migration
+### Migration
+Model 클래스를 생성하고 난후 해당 Model 에 상응하는 DB 에 Table 을 생성하는 명령어임  
+ORM(Object-Relational Mapping)
+~~~~
+./manage.py makemigrations
+./manage.py migrate
+./manage.py dbshell
+<sqlite>.table
+<sqlite>PRAGMA table_info(feedback_feedback);
+<sqlite>select * from feedback_feedback;
+~~~~
+### DB 설정
+settings.py 에 DATABASE 항목
+~~~~
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
+    }
+}
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'MyDB',
+        'USER': 'user1',
+        'PASSWORD': 'pwd',
+        'HOST': 'localhost',
+        'PORT': '3306',
+    }
+}
+~~~~
+
 ## Static 파일
 - 자바스크립트, CSS, 이미지 파일
 - 다음과 같이 settings.py 에 추가
