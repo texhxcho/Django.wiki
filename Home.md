@@ -4,59 +4,64 @@
 - 개발머신안에 여러개의 가상환경을 만들고 각 가상환경에서 다른 파이썬 버전이나 패키지를 독립적으로 설치 사용할수 있다.
 
 ### 가상환경 만들기
+~~~~
 $ pyvenv ~/venv1
-
+~~~~
 오류 발생시 Version 명시해서 실행함
-
+~~~~
 $ pyvenv-3.5 --without-pip venv
-
+~~~~
 ### 가상환경 실행
+~~~~
 . ~/venv1/bin/activate
-
+~~~~
 ## Django 설치
 가상환경을 실행한 상태에서 pip 패키지 매니저를 이용해 설치한다.
-
+~~~~
 (venv1) $ pip install django
-
+~~~~
 특정버전 설치시
-
+~~~~
 (venv1) $ pip install django==1.10.5
-
+~~~~
 ## Django 삭제
 설치 여부 확인 한 후
 
+~~~~
 pip freeze |grep Django
-
 pip uninstall Django
+~~~~
 
 ## Django 프로젝트
 ### 프로젝트 실행
+~~~~
 (venv1) $ mkdir pysrc
-
 (venv1) $ cd pysrc
-
 (venv1) $ django-admin startproject myweb
+~~~~
 
 ![](http://pythonstudy.xyz/images/django/django-new-project.png)
 
 ## Django 서버 실행
+~~~~
 (venv1) $ ./manage.py runserver
-
+~~~~
 http://127.0.0.1:8000 로 접속하여 확인
 
 다른 포트 사용시
-
+~~~~
 (venv1) $ ./manage.py runserver 8080
-
+~~~~
 ### Django 서버 실행 오류
 다음과 같이 실행 오류가 발생하는 경우 
-
+~~~~
 (venv) (/Users/1500136/anaconda) bash-3.2$ ./manage.py runserver
 
 ImportError: No module named 'django'
-
+~~~~
+~~~~
 ~/venv1/pyvenv.cfg 파일에 property 항목 중 include-system-site-packages = false 인지 확인하여 true 로 변경할 것
-
+~~~~
 ## Django App
 - 하나의 Django 프로젝트는 여려개의 App 으로 모듈화되어 구성된다
 - 잘 모듈화 된 App 은 여러 웹 프로젝트에서 쉽게 재사용이 가능하다
@@ -68,14 +73,13 @@ ImportError: No module named 'django'
 
 ### Django App 사용
 home/views.py 파일에 index 추가
+~~~~
+ from django.shortcuts import render
+ from django.http import HttpResponse
 
-> from django.shortcuts import render
-
-> from django.http import HttpResponse
-
-> def index(request):
-
->    return HttpResponse("Hello, World!")
+ def index(request):
+    return HttpResponse("Hello, World!")
+~~~~
 
 myweb 폴더에 home App 설정 및 urls.py 설정
 ![](http://pythonstudy.xyz/images/django/settings-for-app.png)
@@ -84,23 +88,72 @@ myweb 폴더에 home App 설정 및 urls.py 설정
 
 셋탕한 후 http://127.0.0.1:8000/ 로 접근하여 확인
 
+## MTV 패턴 (Model, Template, View)
+
+### View
+- MVC Framework 에서 말하는 Controller 임
+- 필요한 데이터 모델을 적절히 가공하여 웹페이지로 결과를 만들도록 하는 컨트롤러 역할임, 즉 Request 를 받아 결과인 Response 를 리턴한다.
+
+### Template
+- Template 은 UI상에 표현되는 화면
+- Django Template 에서 {{변수명}} 은 해당 변수의 값을 치환하라는 의미를 갖으며, View 로부터 전달받은 Model 데이터를 화면에 출력한다.
+- 다음과 같이 다양한 Template 태그를 지원한다.
+- CSRF해킹 공격에 대응하는 csrf_token 태기 지원, 날짜포맷변경과 대소문자 변경
+~~~~
+{% if count > 0 %}
+    Data Count = {{ count }}
+{% else %}
+    No Data
+{% endif %}
+ 
+{% for item in dataList %}
+  <li>{{ item.name }}</li>
+{% endfor %}
+ 
+{% csrf_token %}
+
+# 날짜 포맷 지정
+{{ createDate|date:"Y-m-d" }}
+ 
+# 소문자로 변경
+{{ lastName|lower }}
+~~~~
+
+### Model
+- Django 의 Model 은 데이터 서비스를 제공하는 Layer 이다
+- Django App 안에 기본적으로 생성되는 models.py 모듈 안에 정의한다.
+- models.py 안에는 여러개의 모델 클래스를 정의할 수 있으며 하나의 Model은 DB 의 하나의 Table 이 된다.
+- Model 의 필드 타입 https://docs.djangoproject.com/en/1.9/ref/models/fields/#field-types
+|Field Type|설명|
+|---
+|CharField|문자열 필드 타입. 최대길이 max_length 옵션을 지정해야 함|
+|TextField|대용량 문자열 필드|
+|IntegerField|32비트 정수형|
+|BooleanField|true/false|
+|DateTimeField|날짜시간|
+|DecimalField|소숫점을 갖는 10진수|
+|BinaryField|이진수 데이터 저장하는 필드|
+|FileField|파일업로드 필드|
+|ImageField|FileField 의 파생클래스도 이미지 파일인지 체크|
+|UUIDField|GUID(UUID)를 저장하는 필드|
+
 
 ## Static 파일
 - 자바스크립트, CSS, 이미지 파일
 - 다음과 같이 settings.py 에 추가
-
-> STATICFILES_DIRS = \[
-
->     os.path.join(BASE_DIR, "static"),
-
-> \]
+~~~~
+ STATICFILES_DIRS = [
+     os.path.join(BASE_DIR, "static"),
+ ]
+~~~~
 
 ![](http://pythonstudy.xyz/images/django/static-folder.png)
 
 ## Admin
 - 접근 URL : http://127.0.0.1:8000/admin/
 - Admin 계정 생성
-
-> (venv1) $ ./manage.py createsuperuser
+~~~~
+(venv1) $ ./manage.py createsuperuser
+~~~~
 
 *참조 : http://pythonstudy.xyz/python/article/302-%EA%B0%80%EC%83%81-%ED%99%98%EA%B2%BD
