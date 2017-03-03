@@ -124,8 +124,9 @@ myweb 폴더에 home App 설정 및 urls.py 설정
 - Django App 안에 기본적으로 생성되는 models.py 모듈 안에 정의한다.
 - models.py 안에는 여러개의 모델 클래스를 정의할 수 있으며 하나의 Model은 DB 의 하나의 Table 이 된다.
 - Model 의 필드 타입 https://docs.djangoproject.com/en/1.9/ref/models/fields/#field-types
+
 |Field Type|설명|
-|---
+|---|---|
 |CharField|문자열 필드 타입. 최대길이 max_length 옵션을 지정해야 함|
 |TextField|대용량 문자열 필드|
 |IntegerField|32비트 정수형|
@@ -137,6 +138,14 @@ myweb 폴더에 home App 설정 및 urls.py 설정
 |ImageField|FileField 의 파생클래스도 이미지 파일인지 체크|
 |UUIDField|GUID(UUID)를 저장하는 필드|
 
+|필드옵션|설명|
+|---|---|
+|null(Field.null)|null=True 이면 Null 허용|
+|blank|blask=False Required|
+|primary_ke|Primary Key|
+|unique|Unique 임을 의미함|
+|default|디폴트값을 지정함|
+|db_column|컬럼명은 디폴드로 필드명을 사용하는데, 만약 다를경우 지정함|
 
 ## Static 파일
 - 자바스크립트, CSS, 이미지 파일
