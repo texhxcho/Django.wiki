@@ -85,6 +85,16 @@ myweb 폴더에 home App 설정 및 urls.py 설정
 셋탕한 후 http://127.0.0.1:8000/ 로 접근하여 확인
 
 
+## Static 파일
+- 자바스크립트, CSS, 이미지 파일
+- 다음과 같이 settings.py 에 추가
+> STATICFILES_DIRS = [
+
+>     os.path.join(BASE_DIR, "static"),
+
+> ]
+
+![](http://pythonstudy.xyz/images/django/static-folder.png)
 
 
 *참조 : http://pythonstudy.xyz/python/article/302-%EA%B0%80%EC%83%81-%ED%99%98%EA%B2%BD
