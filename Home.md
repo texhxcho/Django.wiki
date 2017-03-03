@@ -100,6 +100,7 @@ myweb 폴더에 home App 설정 및 urls.py 설정
 ## Admin
 - 접근 URL : http://127.0.0.1:8000/admin/
 - Admin 계정 생성
+
 > (venv1) $ ./manage.py createsuperuser
 
 *참조 : http://pythonstudy.xyz/python/article/302-%EA%B0%80%EC%83%81-%ED%99%98%EA%B2%BD
