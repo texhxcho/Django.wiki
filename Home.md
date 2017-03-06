@@ -180,6 +180,80 @@ DATABASES = {
 }
 ~~~~
 
+## Model ORM API
+
+### Insert, Update
+- .save()
+~~~~
+from feedback.models import *
+from datetime import datetime
+ 
+# Feedback 객체 생성
+fb = Feedback(name = 'Kim', email = 'kim@test.com', comment='Hi', createDate=datetime.now())
+ 
+# 새 객체 INSERT
+fb.save()
+~~~~
+~~~~
+fb = Feedback.objects.get(pk=1)
+fb.name = 'Park'
+fb.save()
+~~~~
+
+### Delete
+~~~~
+fb = Feedback.objects.get(pk=2)
+fb.delete()
+~~~~
+
+### Select  
+데이터를 읽어오기 위해서는 "모델클래스.objects" 사용한다
+- all() : 데이터를 전체 조회
+~~~~
+for f in Feedback.objects.all():
+    s += str(f.id) + ' : ' + f.name + '\n'
+~~~~
+- get() : 하나의 Row 만 가져올 때 사용
+~~~~
+row = Feedback.objects.get(pk=1)
+~~~~
+- filter() : 조건에 맞는 Row 를 가져올 때
+~~~~
+rows = Feedback.objects.filter(name='kim')
+~~~~
+- exclude() : 특정 조건을 제외한 Row 들을 가져올 때 사용
+~~~~
+rows = Feedback.objects.exclude(name='kim')
+~~~~
+- count() : row 수
+~~~~
+n = Feedback.objects.count()
+~~~~
+- order_by() : 정렬시, 역순시 "-" 기호를 사용
+~~~~
+rows = Feedback.objects.order_by('id', '-createData')
+~~~~
+- distinct() : 중복된 값을 하나로 표시
+~~~~
+rows = Feedback.objects.distinct('name')
+~~~~
+- first() : 처음값 return
+~~~~
+rows = Feedback.objects.order_by('name').first()
+~~~~
+- last() : 마지막값 return
+~~~~
+rows = Feedback.objects.order_by('name').last()
+~~~~
+- 여러 메소드를 체인으로 연결해서 사용 가능
+~~~~
+rows = Feedback.objects.filter(name='kim').order_by('-id').first()
+~~~~
+
+
+
+
+
 ## Static 파일
 - 자바스크립트, CSS, 이미지 파일
 - 다음과 같이 settings.py 에 추가
