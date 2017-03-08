@@ -272,6 +272,26 @@ rows = Feedback.objects.filter(name='kim').order_by('-id').first()
 (venv1) $ ./manage.py createsuperuser
 ~~~~
 
+## Django-Suit
+http://django-suit.readthedocs.io/en/develop/index.html  
+### 설치
+~~~~
+pip install django-suit==0.2.24
+~~~~
+### 설정
+settings.py 에 추가
+~~~~
+INSTALLED_APPS = (
+    ...
+    'suit',
+    'django.contrib.admin',
+)
+### html 파일에 아래 추가
+~~~~
+{% extends "admin/base.html" %}
+~~~~
+
+
 ## PyCharm
 
 ### 설치 : python IDE 툴
@@ -300,6 +320,8 @@ PyCharm 종료/실행 > Create New Project
 Location 은 위 cli 로 생성한 프로젝트 선택
 virtualenv 로 생성했던 Interpreter 선택
 ~~~~
+
+
 
 
 *참조 : http://pythonstudy.xyz/python/article/302-%EA%B0%80%EC%83%81-%ED%99%98%EA%B2%BD
