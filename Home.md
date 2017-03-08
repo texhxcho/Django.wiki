@@ -295,6 +295,9 @@ INSTALLED_APPS = (
 ## flat-theme
 https://github.com/elky/django-flat-theme
 
+## phantom-theme
+https://django-phantom-theme.readthedocs.io/en/latest/#instalation
+
 
 ## PyCharm
 
