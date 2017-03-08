@@ -292,6 +292,9 @@ INSTALLED_APPS = (
 {% extends "admin/base.html" %}
 ~~~~
 
+## flat-theme
+https://github.com/elky/django-flat-theme
+
 
 ## PyCharm
 
