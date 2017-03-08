@@ -272,4 +272,7 @@ rows = Feedback.objects.filter(name='kim').order_by('-id').first()
 (venv1) $ ./manage.py createsuperuser
 ~~~~
 
+## PyCharm 설치 : python IDE 툴
+https://www.jetbrains.com/pycharm/
+
 *참조 : http://pythonstudy.xyz/python/article/302-%EA%B0%80%EC%83%81-%ED%99%98%EA%B2%BD
