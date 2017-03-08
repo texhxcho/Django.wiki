@@ -294,9 +294,12 @@ virtualenv 생성후 하단의 + 버튼을 이용하여 Djnago 설치
 
 
 ### 프로젝트 생성
-PyCharm 종료/실행 > Create New Project > 위에서 생성한 Interpreter 선택
 ~~~~
-
+cli 환경에서 파이썬 프로젝트 위치로 이동해서 django-admin startproject jangoproject 실행
+PyCharm 종료/실행 > Create New Project  
+Location 은 위 cli 로 생성한 프로젝트 선택
+virtualenv 로 생성했던 Interpreter 선택
+~~~~
 
 
 *참조 : http://pythonstudy.xyz/python/article/302-%EA%B0%80%EC%83%81-%ED%99%98%EA%B2%BD
