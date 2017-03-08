@@ -272,7 +272,31 @@ rows = Feedback.objects.filter(name='kim').order_by('-id').first()
 (venv1) $ ./manage.py createsuperuser
 ~~~~
 
-## PyCharm 설치 : python IDE 툴
+## PyCharm
+
+### 설치 : python IDE 툴
 https://www.jetbrains.com/pycharm/
+
+### PyCharm virtualenv 설정
+virtualenv 생성
+~~~~
+File > Settings  
+Project Interpreter > ...  
+Create VirtualEnv
+~~~~
+|설정명|설정내용|
+|---|---|
+|Name|가상환경이름|
+|Location|가상환경생성경로|
+|Base Interpreter|사용할 Python 버전|
+
+virtualenv 생성후 하단의 + 버튼을 이용하여 Djnago 설치
+
+
+### 프로젝트 생성
+PyCharm 종료/실행 > Create New Project > 위에서 생성한 Interpreter 선택
+~~~~
+
+
 
 *참조 : http://pythonstudy.xyz/python/article/302-%EA%B0%80%EC%83%81-%ED%99%98%EA%B2%BD
