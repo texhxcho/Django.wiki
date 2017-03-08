@@ -286,6 +286,7 @@ INSTALLED_APPS = (
     'suit',
     'django.contrib.admin',
 )
+~~~~
 ### html 파일에 아래 추가
 ~~~~
 {% extends "admin/base.html" %}
